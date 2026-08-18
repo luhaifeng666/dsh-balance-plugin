@@ -1,28 +1,8 @@
-import z from "zod";
-
 export const name = "balance";
 export const inject = ["commands"];
 
 const DEFAULT_API_KEY_ENV = "DEEPSEEK_API_KEY";
 const PUBLIC_BASE_URL = "https://api.deepseek.com";
-
-// 投影 schema：{ balance: string|null, error: string|null } | null（null 表示尚未查询）
-const balanceProjectionSchema = z
-  .object({
-    balance: z.string().nullable(),
-    error: z.string().nullable(),
-  })
-  .strict()
-  .nullable();
-
-/** 折叠 balance/change 事件 → 最新余额/错误状态。 */
-function applyBalanceProjection(state, event) {
-  if (event.type !== "balance/change") return state;
-  return {
-    balance: typeof event.data.balance === "string" ? event.data.balance : null,
-    error: typeof event.data.error === "string" ? event.data.error : null,
-  };
-}
 
 async function resolveApiKey(ctx) {
   const credentials = ctx.get("credentials");
@@ -55,48 +35,39 @@ function formatBalance(data) {
     .join("  ·  ");
 }
 
-export function apply(ctx) {
-  // 注册 balance 投影（sessionProjections 为可选服务，存在时才注册）
-  ctx.inject(["sessionProjections"], (projectionCtx) => {
-    projectionCtx.sessionProjections.register({
-      key: "balance",
-      schema: balanceProjectionSchema,
-      init: () => null,
-      apply: applyBalanceProjection,
-      view: (state) => state,
-      stateVersion: 1,
-    });
-  });
+/**
+ * 查询余额，返回 { balance, error } 纯文本结果。
+ * 不写会话日志、不依赖投影——余额是账户级、与单个会话无关，
+ * 且会话日志里的 out-of-repo 事件（如 balance/change）会破坏会话恢复，
+ * 因此这里只做一次性查询，由调用方决定如何展示。
+ */
+async function queryBalance(ctx) {
+  const apiKey = await resolveApiKey(ctx);
+  if (apiKey === undefined) {
+    return { balance: null, error: "未找到 DEEPSEEK_API_KEY，请先在设置 → 模型 中配置 API Key。" };
+  }
+  try {
+    const data = await fetchBalance(apiKey);
+    if (data.is_available !== true) {
+      return { balance: null, error: "当前账户余额不可用（is_available 为 false）。" };
+    }
+    return { balance: formatBalance(data), error: null };
+  } catch (error) {
+    return {
+      balance: null,
+      error: `查询余额失败：${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
+}
 
+export function apply(ctx) {
   ctx.commands.register({
     name: "balance",
     description: "查询当前 DeepSeek API Key 对应账号的账户余额",
-    handler: async (invocation) => {
-      const session = invocation.agent?.session;
-      const push = (data) => {
-        if (session !== undefined) session.append("balance/change", data);
-      };
-
-      const apiKey = await resolveApiKey(ctx);
-      if (apiKey === undefined) {
-        push({ balance: null, error: "未找到 DEEPSEEK_API_KEY，请先在设置 → 模型 中配置 API Key。" });
-        return { kind: "success" };
-      }
-      try {
-        const data = await fetchBalance(apiKey);
-        if (data.is_available !== true) {
-          push({ balance: null, error: "当前账户余额不可用（is_available 为 false）。" });
-          return { kind: "success" };
-        }
-        push({ balance: formatBalance(data), error: null });
-        return { kind: "success" };
-      } catch (error) {
-        push({
-          balance: null,
-          error: `查询余额失败：${error instanceof Error ? error.message : String(error)}`,
-        });
-        return { kind: "success" };
-      }
+    handler: async () => {
+      const { balance, error } = await queryBalance(ctx);
+      if (error !== null) return { kind: "error", text: error };
+      return { kind: "success", text: balance };
     },
   });
 }
