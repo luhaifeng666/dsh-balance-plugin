@@ -1,0 +1,31 @@
+.gitignore
+  s_3a01aed48ff958::t_ca4ac8649f546a 1-4
+LICENSE
+  s_3a01aed48ff958::t_744f883e79d2df 1-21
+README.md
+  s_3a01aed48ff958::t_04761b84a919b0 1-36
+client.js
+  s_3a01aed48ff958::t_389896cb5e975c 1-61
+cordis.patch.yml
+  s_3a01aed48ff958::t_df8abf225c4bd6 1-3
+index.js
+  s_3a01aed48ff958::t_4f9e264a191f0e 1-102
+package.json
+  s_3a01aed48ff958::t_0c3834cfe09308 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "d6caa1dfb87aae2d408a7f2d22cc21af13d5e82f",
+  "prompts": {},
+  "sessions": {
+    "s_3a01aed48ff958": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ffd2360-86a1-415e-a11a-09e58a24d7e5",
+        "model": "unknown"
+      },
+      "human_author": "luhaifeng666 <youzui@hotmail.com>"
+    }
+  }
+}
