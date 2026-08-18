@@ -1,0 +1,45 @@
+{
+  "name": "dsh-balance",
+  "version": "0.1.0",
+  "description": "显示当前 DeepSeek API Key 对应账号的账户余额（/balance 命令 + 输入框上方常驻面板）",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "author": "luhaifeng666",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luhaifeng666/dsh-balance-plugin.git"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "harness",
+    "balance",
+    "plugin"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  }
+}
