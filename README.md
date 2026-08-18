@@ -1,4 +1,4 @@
-# dsh-balance-panel
+# dsh-balance-view
 
 一个 [DeepSeek Harness（dsh）](https://github.com/deepseek-ai/deepseek-harness) 插件：查询当前 DeepSeek API Key 对应账号的**账户余额**。
 
@@ -14,7 +14,7 @@
 
 ```sh
 # 从 npm 安装（推荐）
-dsh plugin --profile web add dsh-balance-panel
+dsh plugin --profile web add dsh-balance-view
 
 # 或从 GitHub 安装
 dsh plugin --profile web add github:luhaifeng666/dsh-balance-plugin

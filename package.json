@@ -1,5 +1,5 @@
 {
-  "name": "dsh-balance-panel",
+  "name": "dsh-balance-view",
   "version": "0.1.0",
   "description": "显示当前 DeepSeek API Key 对应账号的账户余额（/balance 命令 + 输入框上方常驻面板）",
   "type": "module",
