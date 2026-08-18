@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: "dsh-balance",
+  id: "dsh-balance-panel",
   factory: (require) => {
     var module = { exports: {} };
     var exports = module.exports;
@@ -9,10 +9,10 @@ window.__ModuleLoader__.load({
 
     // 内联样式（复用 dsh 的 design-token 变量，跟随主题）
     const css = ".dsh-balance-dock{box-sizing:border-box;width:100%;max-width:calc(var(--dsh-composer-card-max-width, 800px) - 2 * var(--dsh-composer-dock-inset, 8px));margin:0 auto;padding:0 var(--dsh-composer-dock-inset, 8px);flex:none}.dsh-balance-bar{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-specific-tip);border-radius:12px;align-items:center;gap:10px;height:36px;margin:0 auto;padding:4px 5px 4px 12px;display:flex}.dsh-balance-label{color:var(--dsw-alias-label-tertiary);flex:none;font-size:12px;font-weight:500}.dsh-balance-text{min-width:0;color:var(--dsw-alias-label-primary);text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:13px;overflow:hidden}.dsh-balance-error{min-width:0;color:var(--dsw-alias-state-error-primary);text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:12px;overflow:hidden}.dsh-balance-close{width:28px;height:28px;color:var(--dsw-alias-label-tertiary);cursor:pointer;background:0 0;border:none;border-radius:999px;justify-content:center;align-items:center;padding:0;display:inline-flex;font-size:16px;line-height:1;flex:none}.dsh-balance-close:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}";
-    const tagId = "dsh-balance/balance.css";
+    const tagId = "dsh-balance-panel/balance.css";
     if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]") === null) {
       const tag = document.createElement("style");
-      tag.dataset.plugin = "dsh-balance";
+      tag.dataset.plugin = "dsh-balance-panel";
       tag.dataset.pluginCss = tagId;
       tag.textContent = css;
       document.head.appendChild(tag);
