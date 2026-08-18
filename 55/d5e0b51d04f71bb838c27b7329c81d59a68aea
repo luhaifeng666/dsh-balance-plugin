@@ -1,0 +1,27 @@
+README.md
+  s_3a01aed48ff958::t_bb12aa7b01bb69 16-19
+  s_3a01aed48ff958::t_d647054d81be68 1
+client.js
+  s_3a01aed48ff958::t_6d4ad854ff1cd5 12,15
+  s_3a01aed48ff958::t_e6492fc0b8e864 2
+cordis.patch.yml
+  s_3a01aed48ff958::t_170875597f9e30 3
+package.json
+  s_3a01aed48ff958::t_bea46b33d52f21 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "55d5e0b51d04f71bb838c27b7329c81d59a68aea",
+  "prompts": {},
+  "sessions": {
+    "s_3a01aed48ff958": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ffd2360-86a1-415e-a11a-09e58a24d7e5",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "luhaifeng666 <youzui@hotmail.com>"
+    }
+  }
+}
