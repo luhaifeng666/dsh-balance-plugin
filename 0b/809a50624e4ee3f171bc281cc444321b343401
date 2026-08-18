@@ -1,0 +1,14 @@
+package.json
+  h_cc6ae048391087 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "0b809a50624e4ee3f171bc281cc444321b343401",
+  "prompts": {},
+  "humans": {
+    "h_cc6ae048391087": {
+      "author": "luhaifeng666 <youzui@hotmail.com>"
+    }
+  }
+}
